@@ -29,7 +29,7 @@ $$\begin{array}{cc}
     \vdots & \vdots & \ddots & \vdots & \vdots \\
     a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
     \end{array}\right) \\
-\text{Coefficient matrix} & \text{Augmented matrix}
+\quad\\:\\: \text{Coefficient matrix} & \qquad \text{Augmented matrix}
 \end{array}$$
 
 - The _coefficient matrix_ contains only the coefficients of the system.
@@ -51,7 +51,7 @@ The reduced row echelon matrix is a matrix with the following characteristics:
 The reduced row echelon matrix is a matrix with the following characteristics:
 
 <p align="center">
-    <img src="../figures/fig_reduced_matrix.svg" alt="Reduced row echelon matrix" width=20%/>
+    <img src="../figures/fig_reduced_matrix.svg" alt="Reduced row echelon matrix" width=25%/>
 </p>
 
 1. Each step has height one.
@@ -172,4 +172,269 @@ The final print shows that we succeed to eliminate the elements of the first col
 
 ### Step `k = l = 1`
 
+We now move to the second row and column of our matrix (`k = l = 1`). Again, schematically we would have:
+
+```plaintext
+             l = 1
+               |
+          [[1. 2. 3. 4. 5.]
+k = 1 -->  [0. 0. 0. 0. 0.]
+           [0. 2. 0. 0. 3.]
+           [0. 3. 0. 1. 0.]]
+```
+We take the corresponding row and column:
+
+
+```python
+k, l = 1, 1
+col = A[k:, l]
+row = A[k, l:]
+
+print("Row:", row)
+print("Column:", col)
+```
+
+    Row: [0. 0. 0. 0.]
+    Column: [0. 2. 3.]
+    
+
+The row we are currently at is not suitable for performing operations (it's all zeros), so it will be necessary to pivot rows. The criterion we will use is the following:
+
+> Among all the nonzero elements of the column `col = A[k:, l]`, we look for the row that contains the maximum in absolute value, and we pivot this row with row `k`.
+
+In our case, the maximum value of the column `col` is `3`, which is found in row `3`, and it should be pivoted with row `k=1`. This can be done as follows:
+
+
+```python
+# Indices of the nonzero elements
+nonzero_idx = col.nonzero()[0]
+
+# Index of the maximum absolute value in `col`
+abs_col = np.abs(col)
+max_nonzero_idx = nonzero_idx[np.argmax(abs_col[abs_col != 0])] 
+
+# Row of the matrix where that value is found
+row_idx = max_nonzero_idx + k
+
+print("Current row:")
+print(row)
+print("Row to pivot with:")
+print(A[row_idx, l:])
+
+# Pivot
+A[[k, row_idx], l:] = A[[row_idx, k], l:]
+print("Matrix after pivoting:")
+print(A)
+```
+
+    Current row:
+    [0. 0. 0. 0.]
+    Row to pivot with:
+    [3. 0. 1. 0.]
+    Matrix after pivoting:
+    [[1. 2. 3. 4. 5.]
+     [0. 3. 0. 1. 0.]
+     [0. 2. 0. 0. 3.]
+     [0. 0. 0. 0. 0.]]
+    
+
+Once we have pivoted the rows, it is convenient to turn the first element of row `k` into 1. This is commonly known as _normalization_ of the first element:
+
+
+```python
+# Normalization of the first element
+A[k, l:] = row / row[0]
+```
+
+Now we perform matrix operations between rows:
+
+
+```python
+print("Full matrix:")
+print(A)
+
+# Indices of the rows to be eliminated
+idx = np.arange(m)
+idx = idx[idx != k] # All rows except the one we are focusing on
+
+# Subarray and coefficients
+block = A[idx, l:]  # Subarray of the selected rows
+coef = block[:, [0]]    # First coefficients of those rows
+
+print("Block to eliminate:")
+print(block)
+print("First coefficients:")
+print(coef)
+
+# Operation
+A[idx, l:] = block - coef * row # Elementary row operations
+
+print("After the operation:")
+print(A)
+```
+
+    Full matrix:
+    [[1.         2.         3.         4.         5.        ]
+     [0.         1.         0.         0.33333333 0.        ]
+     [0.         2.         0.         0.         3.        ]
+     [0.         0.         0.         0.         0.        ]]
+    Block to eliminate:
+    [[2. 3. 4. 5.]
+     [2. 0. 0. 3.]
+     [0. 0. 0. 0.]]
+    First coefficients:
+    [[2.]
+     [2.]
+     [0.]]
+    After the operation:
+    [[ 1.          0.          3.          3.33333333  5.        ]
+     [ 0.          1.          0.          0.33333333  0.        ]
+     [ 0.          0.          0.         -0.66666667  3.        ]
+     [ 0.          0.          0.          0.          0.        ]]
+    
+
+#### Step `k = l = 2`
+
+We move to column and row `k = l = 2`. Schematically, we have:
+
+```plaintext
+                              l = 2
+                                |
+     [[ 1.          0.          3.          3.33333333  5.        ]
+      [ 0.          1.          0.          0.33333333  0.        ]
+k = 2 [ 0.          0.          0.         -0.66666667  3.        ]
+      [ 0.          0.          0.          0.          0.        ]]
+```
+
+In this case, the column `col = A[k:, l]` is already full of zeros, so no operation is needed. The next step is to move one unit to the right in the column, without moving from row `k`. Since this is supposed to be an iterative algorithm, at each step we should check if our column is full of zeros:
+
+
+```python
+k, l = 2, 2
+
+col = A[k:, l]
+row = A[k, l:]
+
+# Nonzero elements
+nonzero_idx = col.nonzero()[0]
+
+# Check if columns is full of zeros
+nonzero_idx.size == 0
+```
+
+
+
+
+    True
+
+
+
+In the loop we define, this will be checked at each step. If `nonzero_idx.size == 0` holds, we move one unit to the right in the column (`l += 1`) and return to the beginning; otherwise, we continue as before.
+
+#### Step `k =2, l =3`
+
+We are now at row `k = 2` and column `l = 3`:
+
+```plaintext
+                                              l = 3
+                                                |
+     [[ 1.          0.          3.          3.33333333  5.        ]
+      [ 0.          1.          0.          0.33333333  0.        ]
+k = 2 [ 0.          0.          0.         -0.66666667  3.        ]
+      [ 0.          0.          0.          0.          0.        ]]
+
+```
+We take the corresponding row and column:
+
+
+```python
+k, l = 2, 3
+
+col = A[k:, l]
+row = A[k, l:]
+
+print("Column:", col)
+print("Row:", row)
+```
+
+    Column: [-0.66666667  0.        ]
+    Row: [-0.66666667  3.        ]
+    
+
+In this case, we do not need to pivot the row. Normalizing the row:
+
+
+```python
+# Normalization of the first element
+A[k, l:] = row / row[0]
+```
+
+Performing operations:
+
+
+```python
+print("Full matrix:")
+print(A)
+
+# Indices of the rows to be eliminated
+idx = np.arange(m)
+idx = idx[idx != k] # All rows except the one we are focusing on
+
+# Subarray and coefficients
+block = A[idx, l:]  # Subarray of the selected rows
+coef = block[:, [0]]    # First coefficients of those rows
+
+print("Block to eliminate:")
+print(block)
+print("First coefficients:")
+print(coef)
+
+# Operation
+A[idx, l:] = block - coef * row # Elementary row operations
+
+print("After the operation:")
+print(A)
+```
+
+    Full matrix:
+    [[ 1.          0.          3.          3.33333333  5.        ]
+     [ 0.          1.          0.          0.33333333  0.        ]
+     [ 0.          0.          0.          1.         -4.5       ]
+     [ 0.          0.          0.          0.          0.        ]]
+    Block to eliminate:
+    [[3.33333333 5.        ]
+     [0.33333333 0.        ]
+     [0.         0.        ]]
+    First coefficients:
+    [[3.33333333]
+     [0.33333333]
+     [0.        ]]
+    After the operation:
+    [[ 1.   0.   3.   0.  20. ]
+     [ 0.   1.   0.   0.   1.5]
+     [ 0.   0.   0.   1.  -4.5]
+     [ 0.   0.   0.   0.   0. ]]
+    
+
+The matrix is fully reduced, so we are mostly finished.
+
+#### Last step
+
+Once we have the reduced matrix, we need to count the steps (pivots) of the coefficient and augmented matrices. We can do this by looking at the indices of the nonzero elements remaining in the reduced matrix:
+
+
+```python
+# Number of steps (pivots) in the augmented matrix
+aug_s = np.unique(A.nonzero()[0]).size 
+
+# Number of steps (pivots) in the coefficient matrix
+coef_s = np.unique(A[:, :-1].nonzero()[0]).size 
+
+print(aug_s, coef_s)
+```
+
+    3 3
+    
+
+Both steps are equal, but less than the number of unknowns (4): the system would be consistent and undetermined.
 
