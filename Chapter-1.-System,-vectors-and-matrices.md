@@ -73,3 +73,103 @@ In the study of solutions to a system of equations with $m$ equations and $n$ un
 The set of elementary operations we perform on the matrix may vary, but the row echelon matrix will always be the same (unique). This leads to multiple ways of reducing a system and, therefore, to multiple algorithms that reduce the matrix using different criteria, even though the same reduction method is followed.
 
 The next example will discuss how to reduce a given matrix with the GJ method. We will go through the steps and explain the criteria chosen for the algorithm.
+
+## Working example
+
+Let's start reducing the following matrix:
+
+```python
+matrix = np.array([[1, 2, 3, 4, 5],
+                   [2, 4, 6, 8, 10],
+                   [3, 8, 9, 12, 18],
+                   [4, 11, 12, 17, 20]])
+```
+
+We have a $4 \times 5$ matrix from which we want to obtain its reduced row echelon form using Gauss–Jordan elimination (GJ). As previously mentioned, there are multiple ways to reduce a matrix, but the row echelon matrix obtained must be the same for everyone. Let's begin by looking at one of the possible ways to implement the GJ method.
+
+First, take a copy of the original matrix on which we will perform elementary row operations:
+
+```python
+# Copy of the matrix and shape
+A = matrix.astype(float).copy()
+m, n = matrix.shape
+```
+where we have changed the matrix datatype in order to perform operations.
+
+The GJ method begins by taking the first row of the matrix: the first element of that row will be used to eliminate the elements below it. Let’s call `k` the index of the row we are focusing on, and `l` the index of the column where the first element of row `k` is located. These two indices will define each step of our algorithm.
+
+### Step `k = l = 0`
+
+Obviously, at this step, we are taking the first row and column of the matrix, which can be schematically represented as follows:
+
+````plaintext
+            l = 0
+              |
+k = 0 ---> [[ 1  2  3  4  5]
+            [ 2  4  6  8 10]
+            [ 3  8  9 12 18]
+            [ 4 11 12 17 20]]
+````
+
+These two indices represent the row `row = A[k, l:]` and the column `col = A[k:, l]` of `A`, which will be useful for the operations we are going to perform:
+
+```python
+# Prepare row and column of the matrix
+k, l = 0, 0
+col = A[k:, l]
+row = A[k, l:]
+```
+
+> **Note.** It is possible that the first row we take is not very convenient and we may want to pivot with another, more manageable one. In this case, the first row has a 1 in its first element, which is one of the most convenient situations: let’s leave the pivoting problem for a later step.
+
+Now let’s perform the elementary row operations. To do this, we need to use the first row to eliminate the coefficients along column `l`. We can do this as follows:
+
+```python
+print("Full matrix:")
+print(A)
+
+# Indices of the rows to be eliminated
+idx = np.arange(m)
+idx = idx[idx != k] # All rows except the one we are focusing on
+
+# Subarray and coefficients
+block = A[idx, l:]  # Subarray of the selected rows
+coef = block[:, [0]]    # First coefficients of those rows
+
+print("Block to eliminate:")
+print(block)
+print("First coefficients:")
+print(coef)
+
+# Operation
+A[idx, l:] = block - coef * row # Elementary row operations
+
+print("After the operation:")
+print(A)
+```
+which yields:
+```plaintext
+Full matrix:
+[[ 1.  2.  3.  4.  5.]
+ [ 2.  4.  6.  8. 10.]
+ [ 3.  8.  9. 12. 18.]
+ [ 4. 11. 12. 17. 20.]]
+Block to eliminate:
+[[ 2.  4.  6.  8. 10.]
+ [ 3.  8.  9. 12. 18.]
+ [ 4. 11. 12. 17. 20.]]
+Fist coefficients:
+[[2.]
+ [3.]
+ [4.]]
+After the operation:
+[[1. 2. 3. 4. 5.]
+ [0. 0. 0. 0. 0.]
+ [0. 2. 0. 0. 3.]
+ [0. 3. 0. 1. 0.]]
+```
+The final print shows that we succeed to eliminate the elements of the first column.
+
+### Step `k = l = 1`
+
+
