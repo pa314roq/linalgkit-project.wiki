@@ -16,7 +16,6 @@ $$
 There are two matrices associated with a system like the previous one:
 
 $$\begin{array}{cc}
-\text{Coefficient matrix} & \text{Augmented matrix} \\
     \left(\begin{array}{cccc}
     a_{11} & a_{12} & \cdots & a_{1n} \\
     a_{21} & a_{22} & \cdots & a_{2n} \\
@@ -29,7 +28,8 @@ $$\begin{array}{cc}
     a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\
     \vdots & \vdots & \ddots & \vdots & \vdots \\
     a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
-    \end{array}\right) 
+    \end{array}\right) \\
+\text{Coefficient matrix} & \text{Augmented matrix}
 \end{array}$$
 
 - The _coefficient matrix_ contains only the coefficients of the system.
@@ -48,10 +48,6 @@ $$\left(\begin{array}{cccc|c}
 
 The reduced row echelon matrix is a matrix with the following characteristics:
 
-Here is the translation to English:
-
----
-
 The reduced row echelon matrix is a matrix with the following characteristics:
 
 <p align="center">
@@ -66,10 +62,6 @@ The reduced row echelon matrix is a matrix with the following characteristics:
 >In general, systems can be _consistent_ if they admit at least one solution, or _inconsistent_ if the system has no solution. If they are consistent, they are called _determined_ if they have a unique solution; or _undetermined_ if they have infinitely many solutions.
 
 In the study of solutions to a system of equations with $m$ equations and $n$ unknowns, the steps obtained in the coefficient and augmented matrices (when we reduce them) are crucial. Let $A$ be the coefficient matrix of the system and $\bar{A}$ the augmented matrix. When we reduce the system using GJ, both matrices become row echelon: let $p$ and $\bar{p}$ be the steps of the reduced coefficient and augmented matrices, respectively. Then, to determine the compatibility of the system, it is only necessary to compare the number of unknowns $n$ with the steps $p$ and $\bar{p}$:
-
-Here is the translation to English:
-
----
 
 > Rouché–Frobenius Theorem
 >
