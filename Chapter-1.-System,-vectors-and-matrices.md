@@ -1,5 +1,3 @@
-# Chapter 1. System, vectors and matrices
-
 ## Gauss-Jordan method. Rouchè-Frobenious theorem
 
 Consider a system of $m$ linear equations and $n$ unknowns,
