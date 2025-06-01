@@ -51,7 +51,7 @@ The reduced row echelon matrix is a matrix with the following characteristics:
 The reduced row echelon matrix is a matrix with the following characteristics:
 
 <p align="center">
-    <img src="../figures/fig_reduced_matrix.svg" alt="Reduced row echelon matrix" width=25%/>
+    <img src="https://raw.githubusercontent.com/pa314roq/linalgkit-project/d05e27add8ba960f1eabbbcaa80b3a9a0c3b6128/figures/fig_reduced_matrix.svg" alt="Reduced row echelon matrix" width=25%/>
 </p>
 
 1. Each step has height one.
