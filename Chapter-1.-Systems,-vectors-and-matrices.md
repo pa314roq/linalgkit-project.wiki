@@ -74,7 +74,7 @@ The set of elementary operations we perform on the matrix may vary, but the row 
 
 The next example will discuss how to reduce a given matrix with the GJ method. We will go through the steps and explain the criteria chosen for the algorithm.
 
-## Working example
+### Working example
 
 Let's start reducing the following matrix:
 
@@ -98,7 +98,7 @@ where we have changed the matrix datatype in order to perform operations.
 
 The GJ method begins by taking the first row of the matrix: the first element of that row will be used to eliminate the elements below it. Let’s call `k` the index of the row we are focusing on, and `l` the index of the column where the first element of row `k` is located. These two indices will define each step of our algorithm.
 
-### Step `k = l = 0`
+#### Step `k = l = 0`
 
 Obviously, at this step, we are taking the first row and column of the matrix, which can be schematically represented as follows:
 
@@ -170,7 +170,7 @@ After the operation:
 ```
 The final print shows that we succeed to eliminate the elements of the first column.
 
-### Step `k = l = 1`
+#### Step `k = l = 1`
 
 We now move to the second row and column of our matrix (`k = l = 1`). Again, schematically we would have:
 
