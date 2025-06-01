@@ -15,7 +15,7 @@ $$
 
 There are two matrices associated with a system like the previous one:
 
-$$\begin{array}{rr}
+$$\begin{array}{cc}
 \text{Coefficient matrix} & \text{Augmented matrix} \\
     \left(\begin{array}{cccc}
     a_{11} & a_{12} & \cdots & a_{1n} \\
