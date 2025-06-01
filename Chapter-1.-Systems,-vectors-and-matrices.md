@@ -1,5 +1,7 @@
 ## Gauss-Jordan method. Rouchè-Frobenious theorem
 
+Some modifications HAHHAAHAHA !!!
+
 Consider a system of $m$ linear equations and $n$ unknowns,
 
 $$
