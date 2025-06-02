@@ -3,7 +3,7 @@
 Consider a system of $m$ linear equations and $n$ unknowns,
 
 $$
-\left\{
+\left\\{
 \begin{array}{ccccccccc}
 a_{11} x_1 &+& a_{12} x_2 &+& \cdots &+& a_{1n} x_n &=& b_1 \\
 a_{21} x_1 &+& a_{22} x_2 &+& \cdots &+& a_{2n} x_n &=& b_2 \\
