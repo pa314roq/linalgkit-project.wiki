@@ -3,7 +3,7 @@
 Consider a system of $m$ linear equations and $n$ unknowns,
 
 $$
-\left\\{
+\left\{
 \begin{array}{ccccccccc}
 a_{11} x_1 &+& a_{12} x_2 &+& \cdots &+& a_{1n} x_n &=& b_1 \\
 a_{21} x_1 &+& a_{22} x_2 &+& \cdots &+& a_{2n} x_n &=& b_2 \\
@@ -29,7 +29,7 @@ $$\begin{array}{cc}
     \vdots & \vdots & \ddots & \vdots & \vdots \\
     a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
     \end{array}\right) \\
-\quad\\:\\: \text{Coefficient matrix} & \qquad \text{Augmented matrix}
+\quad \: \: \text{Coefficient matrix} & \qquad \text{Augmented matrix}
 \end{array}$$
 
 - The _coefficient matrix_ contains only the coefficients of the system.
@@ -49,7 +49,7 @@ $$\left(\begin{array}{cccc|c}
 The reduced row echelon matrix is a matrix with the following characteristics:
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/pa314roq/linalgkit-project/d05e27add8ba960f1eabbbcaa80b3a9a0c3b6128/figures/fig_reduced_matrix.svg" alt="Reduced row echelon matrix" width=25%/>
+    <img src="./figures/fig_reduced_matrix.svg" width=25%/>
 </p>
 
 1. Each step has height one.
